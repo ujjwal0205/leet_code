@@ -15,6 +15,7 @@
 # [0, 1]
 
 #BRUTE FORCE SOLUTION 
+# In this method the Time complexity is O(n^2) and space complexity is O(1)
 
 def two_sum(nums, target):
     for i in range(len(nums)) :
@@ -28,3 +29,19 @@ target = 9
 
 print(two_sum(num, target))
 
+
+
+# Hash Map method or Dictinory Method
+# in this MEthod Time complexity is O(n) and space complexity is O(n)
+
+class Solution:
+    def twoSum(self, nums, target):
+        hashmap = {} 
+        for i in range(len(nums)) :
+            hashmap[nums[i]] = i
+        for i in range(len(nums)):
+            remaninig = target - nums[i]
+            if remaninig in hashmap and hashmap[remaninig] != i:
+                return [i , hashmap[remaninig]]
+        
+        return []
